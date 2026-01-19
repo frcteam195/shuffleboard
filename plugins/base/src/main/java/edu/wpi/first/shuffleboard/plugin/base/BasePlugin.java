@@ -227,8 +227,7 @@ public class BasePlugin extends Plugin {
   @Override
   public List<TabInfo> getDefaultTabInfo() {
     return ImmutableList.of(
-        TabInfo.builder().name("SmartDashboard").autoPopulate().sourcePrefix("SmartDashboard/").build(),
-        TabInfo.builder().name("LiveWindow").autoPopulate().sourcePrefix("LiveWindow/").build()
+        TabInfo.builder().name("SmartDashboard").autoPopulate().sourcePrefix("SmartDashboard/").build()
     );
   }
 

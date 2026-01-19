@@ -24,15 +24,15 @@ import javafx.beans.property.SimpleObjectProperty;
  */
 public final class AppPreferences {
 
-  private final Property<Theme> theme = new SimpleObjectProperty<>(this, "Theme", Themes.INITIAL_THEME);
+  private final Property<Theme> theme = new SimpleObjectProperty<>(this, "Theme", Themes.MATERIAL_DARK);
   private final DoubleProperty defaultTileSize = new SimpleDoubleProperty(this, "defaultTileSize", 128);
   private final BooleanProperty confirmTabClose =
-      new SimpleBooleanProperty(this, "confirmTabClose", true);
+      new SimpleBooleanProperty(this, "confirmTabClose", false);
   private final Property<File> saveFile = new SimpleObjectProperty<>(this, "saveFile", null);
   private final BooleanProperty autoLoadLastSaveFile =
-      new SimpleBooleanProperty(this, "automaticallyLoadLastSaveFile", true);
+      new SimpleBooleanProperty(this, "automaticallyLoadLastSaveFile", false);
   private final BooleanProperty confirmExit =
-      new SimpleBooleanProperty(this, "showConfirmationDialogWhenExiting", true);
+      new SimpleBooleanProperty(this, "showConfirmationDialogWhenExiting", false);
 
   private final Category settings = Category.of("App Settings",
       Group.of("Theme",

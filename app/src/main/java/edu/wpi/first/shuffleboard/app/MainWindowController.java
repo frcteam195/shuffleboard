@@ -52,8 +52,8 @@ public class MainWindowController {
 
   private static final Logger log = Logger.getLogger(MainWindowController.class.getName());
 
-  @FXML
-  private MenuItem recordingMenu;
+//  @FXML
+//  private MenuItem recordingMenu;
   @FXML
   private Pane root;
   @FXML
@@ -75,10 +75,10 @@ public class MainWindowController {
 
   @FXML
   private void initialize() {
-    recordingMenu.textProperty().bind(
-        EasyBind.map(
-            Recorder.getInstance().runningProperty(),
-            running -> running ? "Stop recording" : "Start recording"));
+//    recordingMenu.textProperty().bind(
+//        EasyBind.map(
+//            Recorder.getInstance().runningProperty(),
+//            running -> running ? "Stop recording" : "Start recording"));
     FxUtils.bind(root.getStylesheets(), stylesheets);
 
     log.info("Setting up plugins in the UI");

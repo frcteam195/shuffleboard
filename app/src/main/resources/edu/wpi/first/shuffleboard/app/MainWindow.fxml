@@ -27,13 +27,13 @@
             <SeparatorMenuItem/>
             <MenuItem onAction="#close" text="Close"/>
         </Menu>
-        <Menu text="Recording">
-            <MenuItem text="Start recording" fx:id="recordingMenu" onAction="#toggleRecording"
-                      accelerator="SHORTCUT+SHIFT+R"/>
-            <MenuItem text="Load playback..." onAction="#loadPlayback" accelerator="SHORTCUT+SHIFT+P"/>
-            <SeparatorMenuItem/>
-            <MenuItem text="Convert recordings" onAction="#exportRecordings"/>
-        </Menu>
+<!--        <Menu text="Recording">-->
+<!--            <MenuItem text="Start recording" fx:id="recordingMenu" onAction="#toggleRecording"-->
+<!--                      accelerator="SHORTCUT+SHIFT+R"/>-->
+<!--            <MenuItem text="Load playback..." onAction="#loadPlayback" accelerator="SHORTCUT+SHIFT+P"/>-->
+<!--            <SeparatorMenuItem/>-->
+<!--            <MenuItem text="Convert recordings" onAction="#exportRecordings"/>-->
+<!--        </Menu>-->
         <Menu text="Tab">
             <MenuItem text="New tab" onAction="#newTab" accelerator="SHORTCUT+T"/>
             <MenuItem text="Close current tab" onAction="#closeCurrentTab" accelerator="SHORTCUT+W"/>
@@ -52,25 +52,25 @@
             </StackPane.margin>
         </fx:include>
     </StackPane>
-    <BorderPane styleClass="footer">
-        <padding>
-            <Insets topRightBottomLeft="4"/>
-        </padding>
-        <center>
-            <fx:include source="PlaybackControls.fxml"/>
-        </center>
-        <right>
-            <fx:include source="ConnectionIndicators.fxml"/>
-        </right>
-    </BorderPane>
-    <BorderPane styleClass="footer">
-        <center>
-            <HBox alignment="CENTER">
-                <children>
-                    <Text text="Warning: Shuffleboard is deprecated and will be removed for the 2027 season. " fill="red"/>
-                    <Text text="See frc-docs for alternatives." fill="red" underline="true" onMouseClicked="#openDocsInBrowser"/>
-                </children>
-            </HBox>
-        </center>
-    </BorderPane>
+<!--    <BorderPane styleClass="footer">-->
+<!--        <padding>-->
+<!--            <Insets topRightBottomLeft="4"/>-->
+<!--        </padding>-->
+<!--        <center>-->
+<!--            <fx:include source="PlaybackControls.fxml"/>-->
+<!--        </center>-->
+<!--        <right>-->
+<!--            <fx:include source="ConnectionIndicators.fxml"/>-->
+<!--        </right>-->
+<!--    </BorderPane>-->
+<!--    <BorderPane styleClass="footer">-->
+<!--        <center>-->
+<!--            <HBox alignment="CENTER">-->
+<!--                <children>-->
+<!--                    <Text text="Warning: Shuffleboard is deprecated and will be removed for the 2027 season. " fill="red"/>-->
+<!--                    <Text text="See frc-docs for alternatives." fill="red" underline="true" onMouseClicked="#openDocsInBrowser"/>-->
+<!--                </children>-->
+<!--            </HBox>-->
+<!--        </center>-->
+<!--    </BorderPane>-->
 </VBox>

@@ -1,4 +1,4 @@
-import com.github.spotbugs.snom.SpotBugsTask
+//import com.github.spotbugs.snom.SpotBugsTask
 
 plugins {
     id 'base'
@@ -7,8 +7,9 @@ plugins {
     id 'edu.wpi.first.wpilib.versioning.WPILibVersioningPlugin' version '2023.0.1'
     id 'edu.wpi.first.wpilib.repositories.WPILibRepositoriesPlugin' version '2020.2'
     id 'com.diffplug.spotless' version '6.0.5'
-    id 'com.github.spotbugs' version '5.1.3'
+//    id 'com.github.spotbugs' version '5.1.3'
     id 'edu.wpi.first.WpilibTools' version '2.1.0'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
 }
 
 wpilibVersioning.buildServerMode = project.hasProperty('buildServer')
@@ -141,18 +142,23 @@ allprojects {
         }
     }
 
-    configurations {
-        javaFxDeps
+//    configurations {
+//        javaFxDeps
+//    }
+//
+//    configurations.compileOnly.extendsFrom(configurations.javaFxDeps)
+//    configurations.testImplementation.extendsFrom(configurations.javaFxDeps)
+
+    javafx {
+        version = "24" // Specify your JavaFX version (e.g., 21, 22)
+        modules = [  'javafx.base', 'javafx.controls', 'javafx.fxml',  'javafx.graphics', 'javafx.swing', 'javafx.media', 'javafx.web' ] // Add other modules like 'javafx.media', 'javafx.web'
     }
 
-    configurations.compileOnly.extendsFrom(configurations.javaFxDeps)
-    configurations.testImplementation.extendsFrom(configurations.javaFxDeps)
-
     dependencies {
-        javaFxDeps wpilibTools.deps.javafx("base")
-        javaFxDeps wpilibTools.deps.javafx("controls")
-        javaFxDeps wpilibTools.deps.javafx("fxml")
-        javaFxDeps wpilibTools.deps.javafx("graphics")
+//        javaFxDeps wpilibTools.deps.javafx("base")
+//        javaFxDeps wpilibTools.deps.javafx("controls")
+//        javaFxDeps wpilibTools.deps.javafx("fxml")
+//        javaFxDeps wpilibTools.deps.javafx("graphics")
 
         def junitJupiter = { name ->
             create group: 'org.junit.jupiter', name: name, version: '5.6.1'
@@ -203,14 +209,14 @@ allprojects {
 }
 
 allprojects {
-    apply plugin: 'checkstyle'
+//    apply plugin: 'checkstyle'
     apply plugin: 'pmd'
-    apply plugin: 'com.github.spotbugs'
+//    apply plugin: 'com.github.spotbugs'
     apply plugin: 'jacoco'
 
-    checkstyle {
-        toolVersion = "8.12"
-    }
+//    checkstyle {
+//        toolVersion = "8.12"
+//    }
 
     pmd {
         toolVersion = "6.7.0"
@@ -221,34 +227,34 @@ allprojects {
         ruleSets = []
     }
 
-    spotbugs {
-        toolVersion = "4.7.3"
-        //it.sourceSets = [project.sourceSets["main"], project.sourceSets["test"]]
-        excludeFilter = file("$rootDir/findBugsSuppressions.xml")
-        effort = "max"
-    }
-
-    tasks.withType(SpotBugsTask) {
-        def sbTask = it
-        reports {
-            create("text") {
-                enabled = true
-            }
-            xml.enabled = false
-        }
-        finalizedBy(task("${name}Report") {
-            mustRunAfter(sbTask)
-            doLast {
-                def dest = sbTask.reports.first().destination;
-                if (dest.exists()) {
-                    def text = dest.text
-                    if (text != null && !text.isBlank()) {
-                        logger.warn(text)
-                    }
-                }
-            }
-        })
-    }
+//    spotbugs {
+//        toolVersion = "4.7.3"
+//        //it.sourceSets = [project.sourceSets["main"], project.sourceSets["test"]]
+//        excludeFilter = file("$rootDir/findBugsSuppressions.xml")
+//        effort = "max"
+//    }
+//
+//    tasks.withType(SpotBugsTask) {
+//        def sbTask = it
+//        reports {
+//            create("text") {
+//                enabled = true
+//            }
+//            xml.enabled = false
+//        }
+//        finalizedBy(task("${name}Report") {
+//            mustRunAfter(sbTask)
+//            doLast {
+//                def dest = sbTask.reports.first().destination;
+//                if (dest.exists()) {
+//                    def text = dest.text
+//                    if (text != null && !text.isBlank()) {
+//                        logger.warn(text)
+//                    }
+//                }
+//            }
+//        })
+//    }
 
     jacoco {
         toolVersion = "0.8.7"

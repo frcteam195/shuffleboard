@@ -1,8 +1,14 @@
 plugins {
     id 'java-library'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
 }
 
 ext.platformSpecSkipPublishing = true
+
+javafx {
+    version = "24" // Specify your JavaFX version (e.g., 21, 22)
+    modules = [  'javafx.base', 'javafx.controls', 'javafx.fxml',  'javafx.graphics', 'javafx.swing', 'javafx.media', 'javafx.web' ] // Add other modules like 'javafx.media', 'javafx.web'
+}
 
 description = """
 The bundled NetworkTable plugin. This plugin provides sources for network tables (both single entries and arbitrary

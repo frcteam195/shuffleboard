@@ -1,10 +1,16 @@
 plugins {
     id 'java-library'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
 }
 
 description = "Base shuffleboard plugin that provides the default data types and widgets."
 
 wpilibTools.deps.wpilibVersion = "2026.+"
+
+javafx {
+    version = "24" // Specify your JavaFX version (e.g., 21, 22)
+    modules = [  'javafx.base', 'javafx.controls', 'javafx.fxml',  'javafx.graphics', 'javafx.swing', 'javafx.media', 'javafx.web' ] // Add other modules like 'javafx.media', 'javafx.web'
+}
 
 dependencies {
     api "de.gsi.chart:chartfx-chart:11.1.5"

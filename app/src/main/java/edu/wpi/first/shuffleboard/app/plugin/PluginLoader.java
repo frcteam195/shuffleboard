@@ -30,8 +30,6 @@ import java.net.URL;
 import java.net.URLClassLoader;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.security.AccessController;
-import java.security.PrivilegedAction;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
@@ -155,10 +153,10 @@ public class PluginLoader {
   public void loadPluginJar(URI jarUri) throws IOException {
     log.info("Attempting to load plugin jar: " + jarUri);
     URL url = jarUri.toURL();
-    PrivilegedAction<URLClassLoader> getClassLoader = () -> {
-      return new URLClassLoader(new URL[]{url}, ClassLoader.getSystemClassLoader());
-    };
-    URLClassLoader classLoader = AccessController.doPrivileged(getClassLoader);
+//    PrivilegedAction<URLClassLoader> getClassLoader = () -> {
+//      return new URLClassLoader(new URL[]{url}, ClassLoader.getSystemClassLoader());
+//    };
+    URLClassLoader classLoader = new URLClassLoader(new URL[]{url}, ClassLoader.getSystemClassLoader());
     try (JarFile jarFile = new JarFile(new File(jarUri))) {
       List<? extends Class<? extends Plugin>> pluginClasses = jarFile.stream()
           .filter(e -> e.getName().endsWith(".class"))

@@ -7,9 +7,15 @@ plugins {
     id 'java-library'
     id 'application'
     id 'maven-publish'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
 }
 
 apply plugin: 'com.gradleup.shadow'
+
+javafx {
+    version = "24" // Specify your JavaFX version (e.g., 21, 22)
+    modules = [  'javafx.base', 'javafx.controls', 'javafx.fxml',  'javafx.graphics', 'javafx.swing', 'javafx.media', 'javafx.web' ] // Add other modules like 'javafx.media', 'javafx.web'
+}
 
 description = 'All of the application specific code that makes shuffleboard run.'
 
@@ -27,14 +33,14 @@ wpilibTools.deps.wpilibVersion = "2026.+"
 nativeConfig.dependencies.add wpilibTools.deps.wpilib("wpinet")
 nativeConfig.dependencies.add wpilibTools.deps.wpilib("wpiutil")
 
-configurations.implementation.extendsFrom(configurations.javaFxDeps)
+//configurations.implementation.extendsFrom(configurations.javaFxDeps)
 
 dependencies {
-    javaFxDeps wpilibTools.deps.javafx("media")
-    if (!project.hasProperty('ArchOverride') || project.getProperty('ArchOverride') != 'linuxarm32') {
-        javaFxDeps wpilibTools.deps.javafx("swing")
-    }
-    javaFxDeps wpilibTools.deps.javafx("web")
+//    javaFxDeps wpilibTools.deps.javafx("media")
+//    if (!project.hasProperty('ArchOverride') || project.getProperty('ArchOverride') != 'linuxarm32') {
+//        javaFxDeps wpilibTools.deps.javafx("swing")
+//    }
+//    javaFxDeps wpilibTools.deps.javafx("web")
 
     implementation project(':api')
     implementation project(':plugins:base')
